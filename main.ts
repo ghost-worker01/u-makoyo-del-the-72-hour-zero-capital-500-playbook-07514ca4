@@ -43,6 +43,8 @@ const outPath = join(outDir, "entry.txt");
 writeFileSync(outPath, ENTRY, "utf8");
 chmodSync(outPath, 0o644);
 // Sanity check: the playbook must stay inside the 1-1000 character gate.
+// The gate counts characters (code points), not bytes: [...ENTRY] counts
+// the em dash as one character, matching how the grader measures length.
 const size = [...ENTRY].length;
 if (size < 1 || size > 1000) {
   throw new Error(`entry size ${size} characters is outside the 1-1000 gate`);
